@@ -93,7 +93,7 @@ function mnClassifyApplications(rows, today, settings, holidayKeys) {
   var holidays = new Set(holidayKeys);
 
   rows.forEach(function (row, index) {
-    if (row.status === "未応募") {
+    if (row.status === "未応募" || row.status === "応募前確認中") {
       if (row.dueDate === "" || row.dueDate === null) {
         return;
       }

@@ -23,7 +23,7 @@ function initializeMailNotifier() {
   var settingsSheet = mnGetOrCreateSheet_(spreadsheet, MN_SETTINGS_SHEET);
 
   mnFillBlankCells_(applicationSheet.getRange(1, 1, 1, 8), [[
-    '案件ID', '案件名', '応募先', '応募期限', '応募日', 'ステータス', '案件URL', '備考'
+    '案件ID', '応募前確認中', '案件名', '応募先', '応募期限', '応募日', 'ステータス', '案件URL', '備考'
   ]]);
   mnFillBlankCells_(settingsSheet.getRange(1, 1, 5, 2), [
     ['通知設定', ''],
@@ -47,7 +47,7 @@ function initializeMailNotifier() {
   applicationSheet.getRange('D2:E').setNumberFormat('yyyy/mm/dd');
 
   var statusValidation = SpreadsheetApp.newDataValidation()
-    .requireValueInList(['未応募', '応募済', '選考中', '契約成立', '見送り', '不採用'], true)
+    .requireValueInList(['未応募', '応募前確認中', '応募済', '選考中', '契約成立', '見送り', '不採用'], true)
     .setAllowInvalid(false)
     .build();
   applicationSheet.getRange(2, 6, Math.max(applicationSheet.getMaxRows() - 1, 1), 1)
